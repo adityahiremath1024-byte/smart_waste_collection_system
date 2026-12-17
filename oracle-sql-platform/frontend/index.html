@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPulse · Smart Waste Collection &amp; Circular Economy System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggleBtn" class="icon-btn mobile-only" title="Toggle Navigation" aria-label="Toggle Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+              <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+              <path d="m14 16-3 3 3 3"/>
+              <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+              <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+              <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-title">EcoPulse</span>
+              <span class="env-tag">ORACLE 11g XE</span>
+            </div>
+            <span class="brand-subtitle">Intelligent Waste Collection &amp; Circular Economy Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="connStatusPill" class="status-pill status-checking" title="Click to refresh Oracle 11g connection">
+          <span class="status-dot"></span>
+          <span id="connStatusText">Checking Oracle 11g...</span>
+        </button>
+
+        <div class="meta-badge" title="Active Oracle Schema">
+          <span class="meta-label">SCHEMA</span>
+          <span id="schemaBadge" class="meta-value">—</span>
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <div class="user-menu">
+          <span id="userProfileBadge" class="user-badge">Guest</span>
+          <button id="authActionBtn" class="btn btn-secondary btn-sm">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Application Workspace -->
+    <div class="app-body">
+      <!-- Left Navigation Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <nav class="nav-groups">
+          <div class="nav-group">
+            <div class="nav-group-label">Overview</div>
+            <button class="nav-item active" data-view="dashboard">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              <span>Dashboard</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Operations Management</div>
+            <button class="nav-item" data-view="zones">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span>Zones</span>
+            </button>
+            <button class="nav-item" data-view="points">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Collection Points</span>
+            </button>
+            <button class="nav-item" data-view="categories">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span>Waste Categories</span>
+            </button>
+            <button class="nav-item" data-view="accepts">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Accepts Mapping</span>
+            </button>
+            <button class="nav-item" data-view="sensors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span>Sensors</span>
+            </button>
+            <button class="nav-item" data-view="workers">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Workers</span>
+            </button>
+            <button class="nav-item" data-view="vehicles">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              <span>Collection Vehicles</span>
+            </button>
+            <button class="nav-item" data-view="jobs">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Collection Jobs</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Database Management</div>
+            <button class="nav-item" data-view="sql-studio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>SQL Studio</span>
+            </button>
+            <button class="nav-item" data-view="explorer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span>Database Explorer</span>
+            </button>
+            <button class="nav-item" data-view="history">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Query History</span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">System</div>
+            <button class="nav-item" data-view="connection">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Connection Status</span>
+            </button>
+            <button class="nav-item" data-view="about">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Application Info</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="team-badge">KLE Tech · 26ECSC201 · Team B09</div>
+        </div>
+      </aside>
+
+      <!-- Main Content Stage -->
+      <main class="main-stage">
+        <!-- View 1: Dynamic App Views (Dashboard, 8 CRUD Modules, Explorer, History, Connection, About) -->
+        <div id="dynamicView" class="dynamic-view"></div>
+
+        <!-- View 2: Preserved SQL Studio View -->
+        <div id="sqlStudioView" class="sql-studio-view hidden">
+          <div class="sql-studio-grid">
+            <!-- SQL Schema & History Rail -->
+            <div class="sql-rail">
+              <section class="rail-section rail-objects">
+                <div class="section-header">
+                  <h2>Schema Objects</h2>
+                  <div class="tab-pills">
+                    <button class="tab-pill active" data-explorer-tab="tables">Tables</button>
+                    <button class="tab-pill" data-explorer-tab="views">Views</button>
+                  </div>
+                </div>
+                <input id="schemaSearchInput" type="text" class="search-input" placeholder="Filter objects..." />
+                <div id="schemaList" class="object-list">
+                  <div class="empty-hint">Sign in to browse tables and views.</div>
+                </div>
+              </section>
+
+              <section class="rail-section rail-history">
+                <div class="section-header">
+                  <h2>Recent SQL</h2>
+                  <button id="clearHistoryBtn" class="text-btn">Clear</button>
+                </div>
+                <div id="historyList" class="history-list">
+                  <div class="empty-hint">No queries executed yet.</div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Editor + Results -->
+            <div class="sql-main">
+              <section class="editor-card">
+                <div class="editor-toolbar">
+                  <div class="toolbar-left">
+                    <button id="runQueryBtn" class="btn btn-primary" title="Run statement at cursor or selection (Ctrl + Enter)">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span>Run Statement</span>
+                      <kbd>Ctrl+↵</kbd>
+                    </button>
+                    <button id="runAllBtn" class="btn btn-secondary" title="Run entire script (Ctrl + Shift + Enter)">Run All</button>
+                    <button id="formatSqlBtn" class="btn btn-ghost">Format</button>
+                    <button id="clearEditorBtn" class="btn btn-ghost">Clear</button>
+                  </div>
+
+                  <div class="toolbar-right">
+                    <label class="toggle-label" title="Commit DML statements automatically">
+                      <input id="autoCommitToggle" type="checkbox" checked />
+                      <span>Auto-Commit</span>
+                    </label>
+                    <div id="txControls" class="tx-controls hidden">
+                      <button id="commitBtn" class="btn btn-success btn-sm">Commit</button>
+                      <button id="rollbackBtn" class="btn btn-danger-outline btn-sm">Rollback</button>
+                    </div>
+                    <div id="execIndicator" class="exec-indicator">
+                      <span class="exec-dot"></span>
+                      <span id="execStatusText">Ready</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quick-snippets">
+                  <span class="snippets-label">Quick SQL:</span>
+                  <button class="snippet-chip" data-sql="SELECT * FROM ZONE ORDER BY zone_id;">ZONE</button>
+                  <button class="snippet-chip" data-sql="SELECT * FROM COLLECTION_POINT ORDER BY point_id;">COLLECTION_POINT</button>
+                  <button class="snippet-chip" data-sql="SELECT cp.point_name, s.sensor_type, s.fill_level, s.sensor_status FROM SENSOR s JOIN COLLECTION_POINT cp ON s.point_id = cp.point_id ORDER BY s.fill_level DESC;">Sensor Fill Levels</button>
+                  <button class="snippet-chip" data-sql="SELECT j.job_id, TO_CHAR(j.scheduled_date,'YYYY-MM-DD') AS JOB_DATE, j.collected_quantity, j.job_status, w.worker_name, v.vehicle_number FROM COLLECTION_JOB j LEFT JOIN WORKER w ON j.worker_id = w.worker_id LEFT JOIN COLLECTION_VEHICLE v ON j.vehicle_id = v.vehicle_id ORDER BY j.job_id;">Collection Jobs</button>
+                  <button class="snippet-chip" data-sql="SELECT TABLE_NAME, NUM_ROWS FROM USER_TABLES ORDER BY TABLE_NAME;">All Tables</button>
+                </div>
+
+                <div id="monacoContainer" class="monaco-host"></div>
+              </section>
+
+              <section class="results-card">
+                <div class="results-header">
+                  <div class="results-tabs">
+                    <button class="result-tab active" data-result-tab="results">
+                      Results <span id="rowCountBadge" class="count-badge hidden">0</span>
+                    </button>
+                    <button class="result-tab" data-result-tab="messages">Messages</button>
+                    <button class="result-tab" data-result-tab="details">Execution Details</button>
+                    <button class="result-tab hidden" id="tableMetaTabBtn" data-result-tab="metadata">Table Structure</button>
+                  </div>
+                  <div class="results-meta">
+                    <span id="execTimeBadge" class="exec-time"></span>
+                  </div>
+                </div>
+
+                <div class="results-body">
+                  <div id="panelResults" class="tab-panel active">
+                    <div class="empty-state">
+                      <p>Place cursor on a SQL statement and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>, or click <strong>Run Statement</strong>.</p>
+                    </div>
+                  </div>
+                  <div id="panelMessages" class="tab-panel">
+                    <div class="empty-state"><p>Execution messages and Oracle errors will appear here.</p></div>
+                  </div>
+                  <div id="panelDetails" class="tab-panel">
+                    <div class="empty-state"><p>No query executed in this session yet.</p></div>
+                  </div>
+                  <div id="panelMetadata" class="tab-panel"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Record Form Modal -->
+  <div id="crudModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3 id="crudModalTitle">Record</h3>
+        <button id="closeCrudModal" class="icon-btn-xs" aria-label="Close">✕</button>
+      </div>
+      <form id="crudForm" class="modal-body">
+        <div id="crudFormFields" class="form-grid"></div>
+        <div id="crudFormError" class="form-error hidden"></div>
+        <div class="modal-actions modal-actions-split">
+          <button type="button" id="cancelCrudBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="saveCrudBtn" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Record Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Details</h3>
+        <button id="closeDetailModal" class="icon-btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div id="detailModalBody" class="modal-body detail-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Delete Record Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle">Confirm Deletion</h3>
+        <button id="closeDeleteModal" class="icon-btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteModalMessage" class="modal-warn"></p>
+        <div class="modal-actions modal-actions-split">
+          <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger">Delete Record</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign-In Modal -->
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="loginTitle">EcoPulse Console Sign In</h3>
+        <button id="closeLoginModal" class="icon-btn-xs" aria-label="Close">✕</button>
+      </div>
+      <form id="loginForm" class="modal-body">
+        <p class="modal-desc">Sign in to manage Oracle 11g waste operations and execute SQL.</p>
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="loginError" class="form-error hidden"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary full-width">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Destructive SQL Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm Destructive SQL</h3>
+        <button id="cancelConfirmBtn" class="icon-btn-xs" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmReason" class="modal-warn"></p>
+        <pre id="confirmSqlPreview" class="sql-preview"></pre>
+        <div class="modal-actions modal-actions-split">
+          <button id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+          <button id="confirmProceedBtn" class="btn btn-danger">Execute Anyway</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
